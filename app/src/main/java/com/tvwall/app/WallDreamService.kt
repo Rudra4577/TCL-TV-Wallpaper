@@ -1,5 +1,6 @@
 package com.tvwall.app
 
+import android.content.Context
 import android.graphics.Color
 import android.net.Uri
 import android.os.Handler
@@ -21,15 +22,18 @@ class WallDreamService : DreamService() {
     private lateinit var playerView: PlayerView
     private var files = listOf<File>()
     private var index = 0
+    private var timerSeconds = 15
     private val handler = Handler(Looper.getMainLooper())
 
     private val nextSlide = object : Runnable {
         override fun run() {
-            if (files.isNotEmpty()) {
+            if (files.size > 1) {
                 index = (index + 1) % files.size
                 showMedia()
             }
-            handler.postDelayed(this, 15000)
+            if (timerSeconds > 0) {
+                handler.postDelayed(this, timerSeconds * 1000L)
+            }
         }
     }
 
@@ -37,6 +41,9 @@ class WallDreamService : DreamService() {
         super.onAttachedToWindow()
         isInteractive = false
         isFullscreen = true
+
+        val prefs = getSharedPreferences("tv_wall_prefs", Context.MODE_PRIVATE)
+        timerSeconds = prefs.getInt("timer_seconds", 15)
 
         val root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         imageView = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
@@ -52,7 +59,9 @@ class WallDreamService : DreamService() {
         files = dir.listFiles()?.toList() ?: emptyList()
         if (files.isNotEmpty()) {
             showMedia()
-            handler.postDelayed(nextSlide, 15000)
+            if (timerSeconds > 0) {
+                handler.postDelayed(nextSlide, timerSeconds * 1000L)
+            }
         }
     }
 
