@@ -10,7 +10,9 @@
 
     <application
         android:allowBackup="true"
-        android:label="TV Wallpaper"
+        android:icon="@drawable/ic_launcher"
+        android:banner="@drawable/tv_banner"
+        android:label="4K TV Wallpapers"
         android:theme="@style/Theme.AppCompat.NoActionBar">
 
         <activity
@@ -27,7 +29,7 @@
         <service
             android:name=".WallDreamService"
             android:exported="true"
-            android:label="TV Wallpaper Screensaver"
+            android:label="4K TV Wallpapers Screensaver"
             android:permission="android.permission.BIND_DREAM_SERVICE">
             <intent-filter>
                 <action android:name="android.service.dreams.DreamService" />
